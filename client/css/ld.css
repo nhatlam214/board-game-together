@@ -1,0 +1,72 @@
+/* Xí ngầu nói dối: dice, seats, bid display and bid picker */
+.ld-die{display:inline-block;flex:none;vertical-align:middle;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ld-die .ld-db{fill:#fbf5e6;stroke:#cdbd96;stroke-width:1.6}
+.ld-die .ld-pip{fill:#22313f}
+.ld-die .ld-pip.one{fill:#d94841}
+.ld-die .ld-ring{fill:none;stroke:#d94841;stroke-width:1.6;stroke-dasharray:3 2.2;opacity:.8}
+.ld-die.hid .ld-db{fill:#2b3d55;stroke:#5c7799}
+.ld-die.hid .ld-mk{fill:none;stroke:var(--accent,#ffd166);stroke-width:2;opacity:.55}
+.ld-die.hid .ld-mk2{fill:var(--accent,#ffd166);opacity:.7}
+.ld-die.hit .ld-db{fill:#ffe7a6;stroke:var(--accent,#ffd166);stroke-width:3}
+.ld-die.hit{filter:drop-shadow(0 0 6px rgba(255,209,102,.75))}
+.ld-die.miss{opacity:.38}
+
+.ld-seat{min-width:92px}
+.ld-seat.ld-bidder{border-color:var(--teal,#4fd1c5)}
+.ld-seat.turn.ld-bidder{border-color:var(--accent)}
+.ld-left{font-size:12px;color:var(--muted,#aab6c4)}
+.ld-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:130px;min-height:14px}
+.ld-outtxt{font-size:11px;color:var(--muted,#aab6c4)}
+.ld-said{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--teal,#4fd1c5);line-height:1}
+.ld-said .ld-die{filter:none}
+.ld-said.call{color:var(--hot,#ff8a4c);text-transform:uppercase;letter-spacing:.03em}
+.ld-delta{position:absolute;top:-10px;right:-8px;font-weight:800;font-size:14px;padding:1px 7px;border-radius:999px;background:rgba(8,12,18,.85);border:1px solid var(--line)}
+.ld-delta.lost{color:#ff9b8f;border-color:rgba(239,91,91,.6)}
+.ld-delta.won{color:var(--good,#5ad19a);border-color:rgba(90,209,154,.6)}
+
+.ld-center{gap:8px}
+.ld-bid{display:flex;align-items:center;gap:10px;background:rgba(8,12,18,.62);border:1px solid var(--line);border-radius:18px;padding:6px 16px 6px 18px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.ld-q{font-family:var(--f-pix);font-weight:800;font-size:46px;line-height:1;color:var(--ink)}
+.ld-x{font-family:var(--f-pix);font-size:26px;color:var(--muted,#aab6c4)}
+.ld-center small{font-size:12px;color:var(--muted,#aab6c4);text-align:center}
+.ld-count{font-size:14px;padding:3px 12px;border-radius:999px;background:rgba(8,12,18,.75);border:1px solid var(--line);text-align:center}
+.ld-count b{font-size:18px;color:var(--accent)}
+.ld-count.ok{border-color:rgba(127,216,255,.55)}
+.ld-count.bad{border-color:rgba(255,138,76,.6)}
+.ld-cup{display:flex;gap:6px;opacity:.9}
+.ld-cup .ld-die:nth-child(2){transform:translateY(-6px) rotate(8deg)}
+.ld-cup .ld-die:nth-child(1){transform:rotate(-10deg)}
+
+.ld-me .ld-mine{gap:6px;flex-wrap:wrap}
+.ld-me .hn{color:var(--accent)}
+.ld-me .lost{color:#ff9b8f;font-weight:700}
+.ld-me .won{color:var(--good,#5ad19a);font-weight:700}
+
+.ld-pick{pointer-events:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;width:min(560px,100%);background:rgba(8,12,18,.82);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.ld-step{display:flex;align-items:center;gap:6px}
+.ld-step .chip{min-width:38px;min-height:38px;font-size:22px;line-height:1;border-radius:12px}
+.ld-qv{font-family:var(--f-pix);font-weight:800;font-size:30px;min-width:40px;text-align:center;color:var(--ink)}
+.ld-faces{display:flex;gap:5px}
+.ld-face{padding:4px;border-radius:10px;line-height:0;min-height:38px}
+.ld-face.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.ld-face:disabled,.ld-step .chip:disabled{opacity:.3;cursor:not-allowed}
+.ld-face:disabled .ld-die{filter:grayscale(1)}
+
+.ld-guide .ld-g{margin:0 0 12px}
+.ld-guide .ld-g p{margin:4px 0 0}
+.ld-grow{display:flex;align-items:center;gap:6px}
+.ld-arrow{font-size:20px;color:var(--muted,#aab6c4)}
+
+@media (max-width:600px),(max-height:560px){
+  .ld-seat{min-width:70px}
+  .ld-row{max-width:92px}
+  .ld-q{font-size:34px}
+  .ld-x{font-size:20px}
+  .ld-bid{padding:4px 12px;gap:7px}
+  .ld-pick{gap:6px 8px;padding:6px}
+  .ld-faces{gap:3px}
+  .ld-face{padding:3px;min-height:34px}
+  .ld-step .chip{min-width:34px;min-height:34px}
+  .ld-qv{font-size:24px;min-width:30px}
+  .ld-said{font-size:11px}
+}

@@ -1,0 +1,54 @@
+/* Nối từ board */
+.nt-center{width:min(460px,64%);text-align:center;gap:5px;pointer-events:none}
+.nt-trail{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;min-height:18px;font-size:13px;color:var(--muted);line-height:1.3}
+.nt-trail span{opacity:.85;white-space:nowrap}
+.nt-trail i,.nt-ex i{font-style:normal;color:var(--dim)}
+.nt-word{font-family:var(--f-pix);font-size:46px;line-height:1.05;color:var(--ink);white-space:nowrap;text-shadow:0 3px 10px rgba(0,0,0,.45);animation:ntIn .25s ease-out}
+.nt-word .nt-b{color:var(--accent);border-bottom:3px solid var(--accent);padding:0 2px}
+.nt-word.nt-free{font-size:24px;color:var(--teal);white-space:normal}
+.nt-by{font-size:12px;color:var(--dim);margin-top:-2px}
+.nt-need{font-size:14px;color:var(--muted)}
+.nt-need b{color:var(--accent);font-weight:700}
+.nt-clock{width:100%;max-width:280px;height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.nt-clock i{display:block;height:100%;width:100%;background:var(--good);border-radius:6px;transition:width .25s linear,background-color .3s}
+.nt-clock.hot i{background:var(--hot)}
+.nt-meta{font-size:11.5px;color:var(--dim)}
+.nt-hearts{color:#ff6b81;font-size:13px;letter-spacing:1px;line-height:1.1;white-space:nowrap}
+.nt-hearts s{color:var(--dim);opacity:.6;text-decoration:none}
+.nt-seat .ps-st{font-size:12px;color:var(--muted)}
+.nt-seat.turn .ps-st{color:var(--accent)}
+.nt-said{font-size:12px;color:var(--ink);opacity:.8;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-me .pme-info{gap:10px}
+.nt-me .pme-info span{color:var(--muted);font-size:13px}
+@keyframes ntIn{from{transform:scale(.92);opacity:.3}to{transform:none;opacity:1}}
+
+/* typing dock: lives in #hud, sits where #actions is; the input row comes first so it stays nearest the keyboard's edge */
+.nt-dock{position:absolute;left:var(--gutter);right:var(--gutter-r);bottom:var(--hand-h);margin:0 auto;max-width:560px;box-sizing:border-box;pointer-events:auto;z-index:2;
+  display:flex;flex-direction:column;gap:5px;padding:8px 10px;background:var(--glass,rgba(16,11,28,.94));border:2px solid var(--accent);border-radius:var(--r,0);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35);transition:transform .15s ease-out}
+.nt-dock[hidden]{display:none}
+.nt-row{display:flex;gap:8px;align-items:stretch}
+.nt-row input{flex:1 1 auto;min-width:0;box-sizing:border-box;font-family:var(--f-body);font-size:19px;font-weight:600;padding:8px 10px;min-height:44px;background:var(--bg2);color:var(--ink);border:2px solid var(--line);border-radius:calc(var(--r,0px) * .7);outline:none}
+.nt-row input:focus{border-color:var(--teal)}
+.nt-row .btn{flex:0 0 auto;font-size:20px;padding:6px 14px;min-height:44px}
+.nt-dock-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--muted);min-height:16px}
+.nt-err{color:var(--hot);font-weight:700;text-align:right}
+.nt-spacer{width:100%;height:96px;pointer-events:none}
+
+.nt-guide .nt-tip p{margin:2px 0 0}
+.nt-ex{margin-top:10px;font-size:14px;line-height:1.6}
+.nt-ex p{margin:4px 0}
+.nt-end td:first-child{text-align:center}
+
+@media (max-width:600px),(max-height:560px){
+  .nt-center{width:74%;gap:4px}
+  .nt-word{font-size:32px}
+  .nt-word.nt-free{font-size:19px}
+  .nt-trail{font-size:12px}
+  .nt-said{max-width:84px;font-size:11px}
+  .nt-hearts{font-size:12px}
+  .nt-dock{padding:6px 8px;gap:4px}
+  .nt-row{gap:6px}
+  .nt-row input{font-size:17px;padding:6px 8px;min-height:42px}
+  .nt-row .btn{font-size:18px;padding:6px 10px;min-height:42px}
+  .nt-spacer{height:84px}
+}
